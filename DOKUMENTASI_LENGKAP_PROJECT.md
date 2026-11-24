@@ -192,7 +192,7 @@ Pastikan modul **Apache** dan **MySQL** pada aplikasi **XAMPP Control Panel** su
 ### Langkah 1: Jalankan Backend Laravel (Terminal 1)
 Buka terminal baru di folder backend:
 ```bash
-cd "d:\SMT 5\Mauriz\MF\backend-ksbj"
+cd "d:\SMT 5\Mauriz\MF\Kamus\backend-ksbj"
 php artisan serve
 ```
 Output terminal akan menampilkan:
