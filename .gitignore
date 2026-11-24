@@ -1,8 +1,9 @@
 node_modules/
 **/node_modules/
 **/vendor/
+**/dist/
+*.log
 backend-ksbj/.env
-backend-ksbj/storage/logs/*.log
 myApp/android/local.properties
 myApp/android/.gradle/
 myApp/android/**/build/

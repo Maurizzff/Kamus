@@ -106,7 +106,10 @@ Aplikasi dibangun dengan arsitektur modern:
 │   ├── 📁 app/
 │   │   ├── 📁 Http/Controllers/Api/
 │   │   │   ├── AuthController.php        <-- Login, Register, Profile, Logout
-│   │   │   └── SlangWordController.php   <-- CRUD & Like Kosakata
+│   │   │   ├── SlangWordController.php   <-- CRUD & Like Kosakata
+│   │   │   └── KamusController.php       <-- API publik read-only (.json)
+│   │   ├── 📁 Console/Commands/
+│   │   │   └── ExportJson.php            <-- php artisan kamus:export
 │   │   └── 📁 Models/
 │   │       ├── User.php                  <-- Model User + HasApiTokens
 │   │       └── SlangWord.php             <-- Model Kosakata Slang
@@ -119,6 +122,9 @@ Aplikasi dibangun dengan arsitektur modern:
 │   ├── 📁 routes/
 │   │   └── api.php                       <-- Endpoint REST API
 │   └── .env                              <-- Konfigurasi DB MySQL XAMPP
+│
+├── 📁 ksbj-api/                          <-- API STATIS (GitHub Pages)
+│   └── 📁 api/                           <-- dialek.json, kategori.json, kata/, dst.
 │
 └── 📁 myApp/                             <-- FRONTEND IONIC REACT
     ├── 📁 public/
@@ -168,6 +174,13 @@ Base URL: `http://127.0.0.1:8000/api`
 | `POST` | `/logout` | **Terproteksi** | Menghapus token sesi aktif di server |
 
 *Catatan: Endpoint terproteksi membutuhkan HTTP Header `Authorization: Bearer <token>`.*
+
+---
+
+### API Publik Statis (GitHub Pages)
+Base URL: `https://maurizzff.github.io/ksbj-api/api` (read-only, tanpa login).
+Endpoint: `/dialek.json`, `/kategori.json`, `/dialek/{kode}.json`, `/kategori/{kode}.json`, `/kata/{slug}.json`.
+Daftar kata di frontend dibaca dari API ini (`services/api.js`); login, register, usul kata, dan like tetap ke Laravel dan fallback offline bila server mati.
 
 ---
 

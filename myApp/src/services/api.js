@@ -32,6 +32,63 @@
 // AMBILNYA DARI MANA: Server backend lokal Laravel yang dijalankan via 'php artisan serve'
 const API_BASE_URL = "http://127.0.0.1:8000/api";
 
+// Sumber data kosakata (read-only): API statis di GitHub Pages
+// Login/register/usul kata/like tetap ke API_BASE_URL (Laravel) dan otomatis fallback offline bila server mati
+const STATIC_API_URL = "https://maurizzff.github.io/ksbj-api/api";
+
+const getJson = async (path) => {
+  const res = await fetch(`${STATIC_API_URL}${path}`);
+  if (!res.ok) throw new Error(`Request gagal dengan status ${res.status}`);
+  return res.json();
+};
+
+const initialsOf = (name) =>
+  (name || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((s) => s.charAt(0).toUpperCase())
+    .join("") || "U";
+
+// Ubah bentuk data API statis (nama/arti/contoh/suka) ke bentuk yang dipakai UI (word/definition/example/likes)
+const mapStaticWord = (d) => ({
+  id: d.kode,
+  word: d.nama,
+  emoji: d.emoji || "✨",
+  category: d.kategori,
+  region: d.dialek,
+  definition: d.arti,
+  example: d.contoh || "",
+  likes: d.suka || 0,
+  tags: d.tag || [],
+  proposedBy: {
+    name: d.pengusul || "Kontributor",
+    date: d.dibuat
+      ? new Date(d.dibuat).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })
+      : "",
+    avatarText: initialsOf(d.pengusul),
+  },
+});
+
+// Cache satu kali per sesi: dialek.json -> dialek/{kode}.json -> kata/{kode}.json
+let staticWordsPromise = null;
+const loadStaticWords = () => {
+  if (!staticWordsPromise) {
+    staticWordsPromise = (async () => {
+      const dialek = await getJson("/dialek.json");
+      const lists = await Promise.all(dialek.data.map((d) => getJson(`/dialek/${d.kode}.json`)));
+      const kodes = [...new Set(lists.flatMap((l) => l.data.map((k) => k.kode)))];
+      const details = await Promise.all(kodes.map((k) => getJson(`/kata/${k}.json`)));
+      return details.map((r) => mapStaticWord(r.data));
+    })().catch((err) => {
+      staticWordsPromise = null;
+      throw err;
+    });
+  }
+  return staticWordsPromise;
+};
+
 /**
  * INI BUAT APA: Mengambil token autentikasi Laravel Sanctum yang tersimpan
  * FUNGSINYA APA: Mengembalikan string token Bearer dari storage browser (atau null jika belum login)
@@ -150,12 +207,18 @@ export const logoutApi = async () => {
  * AMBILNYA DARI MANA: Parameter search (kata kunci input pencarian) dan category (pil kategori terpilih)
  */
 export const getWordsApi = async (search = "", category = "Semua") => {
-  let query = [];
-  if (search) query.push(`search=${encodeURIComponent(search)}`);
-  if (category && category !== "Semua") query.push(`category=${encodeURIComponent(category)}`);
-
-  const qs = query.length > 0 ? `?${query.join("&")}` : "";
-  return await apiRequest(`/words${qs}`, "GET");
+  const all = await loadStaticWords();
+  const q = search.trim().toLowerCase();
+  const filtered = all.filter((w) => {
+    const okCategory = !category || category === "Semua" || w.category.toLowerCase() === category.toLowerCase();
+    const okSearch =
+      !q ||
+      w.word.toLowerCase().includes(q) ||
+      w.definition.toLowerCase().includes(q) ||
+      w.region.toLowerCase().includes(q);
+    return okCategory && okSearch;
+  });
+  return { data: filtered };
 };
 
 /**
