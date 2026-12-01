@@ -75,8 +75,6 @@ import "@ionic/react/css/flex-utils.css";
 import "@ionic/react/css/display.css";
 
 /* Variabel Tema dan Kustomisasi CSS KSBJ */
-// AMBIL DARI: ./theme/variables.css (Warna dasar Ionic)
-import "./theme/variables.css";
 // AMBIL DARI: ./theme/custom.css (Styling khusus identitas KSBJ bernuansa modern & responsif)
 import "./theme/custom.css";
 

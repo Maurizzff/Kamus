@@ -177,7 +177,7 @@ const Dashboard = () => {
       <TopBar />
 
       <IonContent fullscreen className="ksbj-content-padding">
-        <main className="container-xl py-3">
+        <main className="container-xl py-4">
           
           {/* ====================================================================
            * BAGIAN 1: KARTU METRIK & STATISTIK RINGKASAN
@@ -187,19 +187,17 @@ const Dashboard = () => {
           <section className="mb-4">
             <div className="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 mb-3">
               <div>
-                <h5 className="fw-bold mb-0 text-dark">
-                  <i className="bi bi-speedometer2 text-primary me-2"></i> Dashboard KSBJ
-                </h5>
+                <h2 className="ksbj-page-title">Dashboard</h2>
                 <small className="text-muted">Pusat data & direktori kosakata slang bahasa Jawa</small>
               </div>
 
               {/* View Switcher Toggle (Pengalih Mode Tampilan) */}
-              <div className="btn-group shadow-sm" role="group">
+              <div className="btn-group" role="group">
                 <button
                   type="button"
                   onClick={() => setActiveDashboardTab("kamus")}
                   className={`btn btn-sm ${
-                    activeDashboardTab === "kamus" ? "btn-primary fw-bold" : "btn-light border"
+                    activeDashboardTab === "kamus" ? "btn-primary" : "btn-light"
                   }`}
                 >
                   <i className="bi bi-book me-1"></i> Tampilan Kamus
@@ -208,7 +206,7 @@ const Dashboard = () => {
                   type="button"
                   onClick={() => setActiveDashboardTab("statistik")}
                   className={`btn btn-sm ${
-                    activeDashboardTab === "statistik" ? "btn-primary fw-bold" : "btn-light border"
+                    activeDashboardTab === "statistik" ? "btn-primary" : "btn-light"
                   }`}
                 >
                   <i className="bi bi-bar-chart-line me-1"></i> Panel Statistik
@@ -218,48 +216,47 @@ const Dashboard = () => {
 
             {/* Grid 4 Kartu Metrik Counter */}
             <div className="row g-3">
-              {/* Metrik 1: Total Kosakata */}
               <div className="col-6 col-md-3">
-                <div className="card border-0 shadow-sm rounded-3 p-3 bg-white h-100 border-start border-primary border-4">
-                  <div className="text-muted small fw-semibold">Total Kosakata</div>
-                  <div className="d-flex align-items-baseline gap-2 mt-1">
-                    <span className="fs-3 fw-bold text-dark">{words.length}</span>
-                    <span className="badge bg-primary bg-opacity-10 text-primary small">Kata Aktif</span>
+                <div className="ksbj-stat-card">
+                  <div className="ksbj-stat-label">
+                    <span className="ksbj-stat-icon" aria-hidden="true"><i className="bi bi-journal-text"></i></span>
+                    Total Kosakata
                   </div>
+                  <div className="ksbj-stat-value">{words.length}</div>
+                  <div className="ksbj-stat-hint">kata aktif</div>
                 </div>
               </div>
 
-              {/* Metrik 2: Total Apresiasi (Likes) */}
               <div className="col-6 col-md-3">
-                <div className="card border-0 shadow-sm rounded-3 p-3 bg-white h-100 border-start border-danger border-4">
-                  <div className="text-muted small fw-semibold">Total Apresiasi</div>
-                  <div className="d-flex align-items-baseline gap-2 mt-1">
-                    <span className="fs-3 fw-bold text-danger">{totalLikes.toLocaleString()}</span>
-                    <span className="badge bg-danger bg-opacity-10 text-danger small">Likes</span>
+                <div className="ksbj-stat-card">
+                  <div className="ksbj-stat-label">
+                    <span className="ksbj-stat-icon" aria-hidden="true"><i className="bi bi-heart"></i></span>
+                    Total Apresiasi
                   </div>
+                  <div className="ksbj-stat-value">{totalLikes.toLocaleString()}</div>
+                  <div className="ksbj-stat-hint">likes</div>
                 </div>
               </div>
 
-              {/* Metrik 3: Kontributor Aktif */}
               <div className="col-6 col-md-3">
-                <div className="card border-0 shadow-sm rounded-3 p-3 bg-white h-100 border-start border-success border-4">
-                  <div className="text-muted small fw-semibold">Kontributor Aktif</div>
-                  <div className="d-flex align-items-baseline gap-2 mt-1">
-                    <span className="fs-3 fw-bold text-success">128</span>
-                    <span className="badge bg-success bg-opacity-10 text-success small">Arek Jowo</span>
+                <div className="ksbj-stat-card">
+                  <div className="ksbj-stat-label">
+                    <span className="ksbj-stat-icon" aria-hidden="true"><i className="bi bi-people"></i></span>
+                    Kontributor Aktif
                   </div>
+                  <div className="ksbj-stat-value">128</div>
+                  <div className="ksbj-stat-hint">arek Jowo</div>
                 </div>
               </div>
 
-              {/* Metrik 4: Kosakata Trending */}
               <div className="col-6 col-md-3">
-                <div className="card border-0 shadow-sm rounded-3 p-3 bg-white h-100 border-start border-warning border-4">
-                  <div className="text-muted small fw-semibold">Kata Trending</div>
-                  <div className="d-flex align-items-baseline gap-2 mt-1">
-                    <span className="fs-5 fw-bold text-dark text-truncate">
-                      {topLikedWords[0]?.word || "Ambyar"} {topLikedWords[0]?.emoji || "💔"}
-                    </span>
+                <div className="ksbj-stat-card">
+                  <div className="ksbj-stat-label">
+                    <span className="ksbj-stat-icon" aria-hidden="true"><i className="bi bi-graph-up-arrow"></i></span>
+                    Kata Trending
                   </div>
+                  <div className="ksbj-stat-value is-text">{topLikedWords[0]?.word || "Ambyar"} {topLikedWords[0]?.emoji || "💔"}</div>
+                  <div className="ksbj-stat-hint">paling disukai</div>
                 </div>
               </div>
             </div>
@@ -272,6 +269,7 @@ const Dashboard = () => {
             <>
               {/* Header Hero Title */}
               <section className="ksbj-hero">
+                <span className="ksbj-hero-eyebrow">Arekan · Mataraman · Ngapak</span>
                 <h1 className="ksbj-hero-title">Kamus Besar Bahasa Jawa Slang</h1>
                 <p className="ksbj-hero-subtitle">
                   Kamus online berisi kosakata slang bahasa Jawa terupdate loh ya. Dari dialek Arekan, Mataraman, hingga Ngapak!
@@ -306,9 +304,8 @@ const Dashboard = () => {
                         setSelectedCategory(cat);
                         setCurrentPage(1);
                       }}
-                      className={`btn btn-sm ${
-                        selectedCategory === cat ? "btn-dark text-white fw-bold" : "btn-light border text-secondary"
-                      }`}
+                      className={`ksbj-filter-chip ${selectedCategory === cat ? "active" : ""}`}
+                      aria-pressed={selectedCategory === cat}
                     >
                       {cat}
                     </button>
@@ -317,10 +314,10 @@ const Dashboard = () => {
               </section>
 
               {/* Kontainer Daftar Chip Semua Kosakata Slang Jawa */}
-              <section className="bg-white rounded-4 p-4 border shadow-sm mb-4">
+              <section className="ksbj-panel mb-4">
                 <div className="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3 pb-2 border-bottom">
                   <div>
-                    <h4 className="fw-bold mb-1 text-dark">Semua Kosakata Slang Jawa</h4>
+                    <h4 className="mb-1">Semua Kosakata Slang Jawa</h4>
                     <p className="text-muted small mb-0">Kosakata diurutkan dari yang terbaru loh ya.</p>
                   </div>
                   <div className="text-muted small mt-2 mt-md-0">
@@ -373,7 +370,7 @@ const Dashboard = () => {
                         key={pg}
                         onClick={() => setCurrentPage(pg)}
                         className={`btn btn-sm px-3 py-1 rounded-2 ${
-                          currentPage === pg ? "btn-primary fw-bold" : "btn-light border"
+                          currentPage === pg ? "btn-primary" : "btn-light border"
                         }`}
                       >
                         {pg}
@@ -395,11 +392,9 @@ const Dashboard = () => {
               <section ref={detailRef} className="my-5">
                 <div className="d-flex align-items-center justify-content-between mb-3">
                   <h5 className="fw-bold text-dark mb-0">
-                    <i className="bi bi-sparkles text-primary me-2"></i> Kata Hari Ini & Penjelasan Detail
+                    Kata Hari Ini & Penjelasan Detail
                   </h5>
-                  <span className="badge bg-primary bg-opacity-10 text-primary py-1 px-3 rounded-pill fw-semibold">
-                    Fitur Interaktif
-                  </span>
+
                 </div>
 
                 <WordCardDetail word={selectedWord} onBackToTop={scrollToTop} />
@@ -575,14 +570,14 @@ const Dashboard = () => {
           )}
 
           {/* Banner Ajakan Berkontribusi */}
-          <section className="bg-light rounded-4 p-4 border text-center my-4">
-            <h5 className="fw-bold mb-2">Punya Istilah Slang Jawa yang Belum Ada?</h5>
-            <p className="text-muted small max-w-500 mx-auto mb-3">
+          <section className="ksbj-cta my-4">
+            <h3 className="mb-2" style={{ fontSize: "1.4rem" }}>Punya istilah slang Jawa yang belum ada?</h3>
+            <p className="text-muted small mx-auto mb-3" style={{ maxWidth: "500px" }}>
               Bantu generasi muda mengenal kekayaan bahasa gaul dan ungkapan lokal Jawa Timur, Jawa Tengah, dan Yogyakarta.
             </p>
             <button
               onClick={() => setIsSuggestModalOpen(true)}
-              className="btn btn-primary px-4 py-2 fw-semibold rounded-pill shadow-sm"
+              className="btn btn-primary px-4 py-2"
             >
               <i className="bi bi-patch-plus me-1"></i> Usulkan Kata Slang Sekarang
             </button>

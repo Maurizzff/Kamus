@@ -98,11 +98,10 @@ const BottomBar = () => {
       {/* TAB 2: USULKAN KATA (Aksi Cepat) */}
       <button
         onClick={handleSuggestClick}
-        className="ksbj-bottom-item btn border-0 bg-transparent"
-        style={{ color: "#0d6efd" }}
+        className="ksbj-bottom-item is-cta btn border-0 bg-transparent"
       >
-        <i className="bi bi-plus-circle-fill text-primary" style={{ fontSize: "1.45rem" }}></i>
-        <span className="fw-bold">Usulkan</span>
+        <i className="bi bi-plus-circle-fill"></i>
+        <span>Usulkan</span>
       </button>
 
       {/* TAB 3: PROFIL KONTRIBUTOR (Wajib Login) */}

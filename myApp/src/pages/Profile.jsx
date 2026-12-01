@@ -117,13 +117,9 @@ const Profile = () => {
            * KARTU HEADER PROFIL KONTRIBUTOR
            * ==================================================================== */}
           <div className="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
-            {/* Banner Gradien Biru */}
+            {/* Banner Gradien Coklat */}
             <div
-              className="p-4 p-md-5 text-white"
-              style={{
-                background: "linear-gradient(135deg, #0d6efd 0%, #084298 100%)"
-              }}
-            >
+              className="p-4 p-md-5 text-white ksbj-profile-banner">
               <div className="d-flex flex-column flex-md-row align-items-center align-items-md-start gap-4">
                 {/* Avatar Lingkaran Inisial */}
                 <div
